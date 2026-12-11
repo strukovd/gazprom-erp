@@ -99,5 +99,25 @@ function searchSubscribers() {
 			}
 		}
 	}
+	@media (max-width: 48rem) {
+		flex-wrap: wrap;
+		gap: .75rem;
+		padding: .75rem;
+
+		.ah-search {
+			order: 2;
+			flex-basis: 100%;
+		}
+
+		.ah-actions {
+			width: 100%;
+			justify-content: space-between;
+
+			.base-button {
+				font-size: .875rem;
+			}
+		}
+	}
+
 }
 </style>

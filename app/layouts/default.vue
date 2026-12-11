@@ -14,6 +14,9 @@ import Sidebar from '~/components/Sidebar.vue';
 import AppHeader from '~/components/AppHeader.vue';
 
 const sidebarCollapsed = useState('sidebar-collapsed', () => false);
+onMounted(() => {
+	if (window.matchMedia('(max-width: 48rem)').matches) sidebarCollapsed.value = true;
+});
 </script>
 <style lang="scss">
 .default-layout {
@@ -32,6 +35,10 @@ const sidebarCollapsed = useState('sidebar-collapsed', () => false);
 			min-height: 0;
 			overflow: auto;
 			padding: clamp(1.5rem, 3vw, 2.5rem);
+
+			@media (max-width: 48rem) {
+				padding: 1rem;
+			}
 		}
 	}
 }
