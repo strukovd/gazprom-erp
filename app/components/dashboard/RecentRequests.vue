@@ -18,7 +18,7 @@
 				<div class="rr-author"><span class="rr-avatar" aria-hidden="true">{{ row.initials }}</span>{{ row.author }}</div>
 			</template>
 			<template #[`cell.id`]="{ row }">
-				<NuxtLink class="rr-number" :to="{ path: '/applications', query: { application: row.id } }">{{ row.id }}</NuxtLink>
+				<NuxtLink class="rr-number" :to="`/applications/${row.id}`">{{ row.id }}</NuxtLink>
 			</template>
 			<template #[`cell.subscriber`]="{ row }">
 				<div class="rr-subscriber">
@@ -60,13 +60,13 @@ const statuses = {
 
 // Демонстрационные заявки до подключения API.
 const requests = [
-	{ id: 'NGV-2345', date: '2026-04-23', dateLabel: '23.04.2026', author: 'Курилов И.В.', initials: 'КИ', subscriber: 'Омурзаков Доолотбек', address: 'Чуйская область, Ысык-Атинский район', stage: 'Разработка проекта', status: 'inProgress', sla: '2 дня' },
-	{ id: 'PRV-2344', date: '2026-04-23', dateLabel: '23.04.2026', author: 'Иванов С.А.', initials: 'ИС', subscriber: 'Исаков Азамат Бекович', address: 'г. Ош, ул. Ленина 45, кв. 12', stage: 'Оплата за СМР', status: 'inProgress', sla: '1 день' },
-	{ id: 'NGV-2343', date: '2026-04-21', dateLabel: '21.04.2026', author: 'Петров А.М.', initials: 'ПА', subscriber: 'Султанова Гульнара Токтогуловна', address: 'г. Бишкек, мкр Джал 12-23', stage: 'Обработка заявления', status: 'overdue', sla: 'Просрочено 2 дня' },
-	{ id: 'CNV-2342', date: '2026-04-22', dateLabel: '22.04.2026', author: 'Сидоров П.К.', initials: 'СП', subscriber: 'Токтомушев Нурбек Асанович', address: 'г. Каракол, ул. Гагарина 78', stage: 'Подключен к газу', status: 'completed', sla: 'Завершена' },
-	{ id: 'PRV-2341', date: '2026-04-20', dateLabel: '20.04.2026', author: 'Курилов И.В.', initials: 'КИ', subscriber: 'Бекмуратова Айнура', address: 'г. Бишкек, ул. Абая 102, кв. 5', stage: 'Согласование проекта', status: 'new', sla: '3 дня' },
-	{ id: 'NGV-2340', date: '2026-04-19', dateLabel: '19.04.2026', author: 'Смирнов Д.В.', initials: 'СД', subscriber: 'Жусупов Максат Эрикович', address: 'Чуйская область, Аламединский район', stage: 'Оплата за проект', status: 'inProgress', sla: '4 дня' },
-	{ id: 'DSV-2339', date: '2026-04-23', dateLabel: '23.04.2026', author: 'Иванов С.А.', initials: 'ИС', subscriber: 'Асанова Бермет Токтосуновна', address: 'г. Бишкек, мкр Асанбай 3-45', stage: 'Согласование даты выполнения СМР', status: 'inProgress', sla: '1 день' },
+	{ id: 'REQ-2345', date: '2026-04-23', dateLabel: '23.04.2026', author: 'Курилов И.В.', initials: 'КИ', subscriber: 'Омурзаков Доолотбек', address: 'Чуйская область, Ысык-Атинский район', stage: 'Разработка проекта', status: 'inProgress', sla: '2 дня' },
+	{ id: 'REQ-2344', date: '2026-04-23', dateLabel: '23.04.2026', author: 'Иванов С.А.', initials: 'ИС', subscriber: 'Исаков Азамат Бекович', address: 'г. Ош, ул. Ленина 45, кв. 12', stage: 'Оплата за СМР', status: 'inProgress', sla: '1 день' },
+	{ id: 'REQ-2343', date: '2026-04-21', dateLabel: '21.04.2026', author: 'Петров А.М.', initials: 'ПА', subscriber: 'Султанова Гульнара Токтогуловна', address: 'г. Бишкек, мкр Джал 12-23', stage: 'Обработка заявления', status: 'overdue', sla: 'Просрочено 2 дня' },
+	{ id: 'REQ-2342', date: '2026-04-22', dateLabel: '22.04.2026', author: 'Сидоров П.К.', initials: 'СП', subscriber: 'Токтомушев Нурбек Асанович', address: 'г. Каракол, ул. Гагарина 78', stage: 'Подключен к газу', status: 'completed', sla: 'Завершена' },
+	{ id: 'REQ-2341', date: '2026-04-20', dateLabel: '20.04.2026', author: 'Курилов И.В.', initials: 'КИ', subscriber: 'Бекмуратова Айнура', address: 'г. Бишкек, ул. Абая 102, кв. 5', stage: 'Согласование проекта', status: 'new', sla: '3 дня' },
+	{ id: 'REQ-2340', date: '2026-04-19', dateLabel: '19.04.2026', author: 'Смирнов Д.В.', initials: 'СД', subscriber: 'Жусупов Максат Эрикович', address: 'Чуйская область, Аламединский район', stage: 'Оплата за проект', status: 'inProgress', sla: '4 дня' },
+	{ id: 'REQ-2339', date: '2026-04-23', dateLabel: '23.04.2026', author: 'Иванов С.А.', initials: 'ИС', subscriber: 'Асанова Бермет Токтосуновна', address: 'г. Бишкек, мкр Асанбай 3-45', stage: 'Согласование даты выполнения СМР', status: 'inProgress', sla: '1 день' },
 ] satisfies Array<Record<string, unknown> & { status: keyof typeof statuses }>;
 </script>
 
