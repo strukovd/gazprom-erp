@@ -8,10 +8,15 @@ export default defineNuxtConfig({
 	devtools: { enabled: false },
 	modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/scripts', '@pinia/nuxt', '@nuxtjs/i18n', '@nuxt/icon'],
 	css: ['~/assets/styles/global.scss'],
+	fonts: {
+		priority: ['local', 'google']
+	},
 	icon: {
 		provider: 'iconify',
 		clientBundle: {
-			scan: true,
+			scan: {
+				globInclude: ['app/**/*.{vue,ts}'],
+			},
 		},
 	},
 })
