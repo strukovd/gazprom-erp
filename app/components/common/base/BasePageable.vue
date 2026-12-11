@@ -109,8 +109,8 @@ export default defineComponent({
 				}
 
 				// Добавляем первые страницы, если они меньше уже добавленных
-				if(beforePages[beforePages.length-1] < res[0]) {
-					if(beforePages[beforePages.length-1]+1 < res[0]) { // если есть пропуск, то добавляем точки
+				if(beforePages[beforePages.length-1]! < res[0]!) {
+					if(beforePages[beforePages.length-1]!+1 < res[0]!) { // если есть пропуск, то добавляем точки
 						beforePages.push('...');
 					}
 				}
@@ -118,8 +118,8 @@ export default defineComponent({
 					beforePages = [];
 				}
 
-				if(afterPages[0] > res[res.length-1]) {
-					if(afterPages[0]-1 > res[res.length-1]) { // если есть пропуск, то добавляем точки
+				if(afterPages[0]! > res[res.length-1]!) {
+					if(afterPages[0]!-1 > res[res.length-1]!) { // если есть пропуск, то добавляем точки
 						afterPages.unshift('...');
 					}
 				}
@@ -179,6 +179,7 @@ export default defineComponent({
 		justify-content: space-between;
 		align-items: center;
 		gap: .75rem;
+		flex-wrap: wrap;
 		margin-top: .75rem;
 
 		.bp-meta {
@@ -189,6 +190,7 @@ export default defineComponent({
 		.bp-pager {
 			display: flex;
 			gap: .25rem;
+			flex-wrap: wrap;
 		}
 	}
 }
