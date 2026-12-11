@@ -1,7 +1,8 @@
 <template>
 	<section class="section-page">
 		<h1 class="sp-title">{{ title }}</h1>
-		<p class="sp-description">{{ isCreationRequest ? 'Форма создания заявки пока в разработке.' : 'Раздел пока в разработке.' }}</p>
+		<p class="sp-description">Раздел пока в разработке.</p>
+		<NuxtLink v-if="route.path === '/contact-center'" class="sp-link" to="/contact-center/complaints">Отработка жалоб →</NuxtLink>
 	</section>
 </template>
 
@@ -15,8 +16,7 @@ definePageMeta({
 const route = useRoute();
 const { links } = useNavigation();
 const section = computed(() => links.find(link => link.link === route.path));
-const isCreationRequest = computed(() => route.path === '/applications' && route.query.create === 'true');
-const title = computed(() => isCreationRequest.value ? 'Создать заявку' : section.value?.title);
+const title = computed(() => section.value?.title);
 useHead(() => ({ title: `${title.value} — ERP-Единое окно` }));
 </script>
 
@@ -27,6 +27,8 @@ useHead(() => ({ title: `${title.value} — ERP-Единое окно` }));
 		font-size: 1.75rem;
 		font-weight: 600;
 	}
+
+	.sp-link { display: inline-block; margin-top: 1.5rem; color: #2455ff; text-decoration: none; &:hover { text-decoration: underline; } }
 
 	.sp-description {
 		margin: .75rem 0 0;
